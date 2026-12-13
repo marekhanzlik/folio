@@ -7,6 +7,7 @@ Notable changes to Folio. Versions follow [Semantic Versioning](https://semver.o
 ### Fixed
 
 - A document made with «+», a template or a copy opens in **Source**, ready for its title, instead of in read-only Reading. Links, bookmarks and reloads still open a page in Reading.
+- A page title typed directly in the editor stays as typed. The server's title is put back only after the editor loses focus; before, a refetch while the title was cleared or retyped wrote the old title under the caret and broke the edit. A title that renames the file also no longer rebuilds the editor under the person typing it.
 
 ## [0.4.9] - 2026-12-13
 

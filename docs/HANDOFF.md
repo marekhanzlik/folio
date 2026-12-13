@@ -280,6 +280,13 @@ Plain TypeScript with no DOM lives in `shared/` so both sides import it.
   copy opens in Source, ready for its title: the request travels in router
   state (`web/src/app/routes/newPage.ts`, read by `PageContent`), never in the
   address. The welcome wizard's first document opens the same way.
+- **The H1 title is edited, not refreshed.** The repair that gives a legacy
+  page its H1 back runs once on open, then only when the editor loses focus
+  (`repairTitleRef` in `editor/index.tsx`). While the person is typing the
+  first line, a refetched `title` must never be written under the caret — the
+  line is allowed to be `# ` for a moment. A title that auto-renames the file
+  changes the page path, so the editor's services facet is reconfigured in a
+  compartment; the CodeMirror view, caret and focus are not rebuilt.
 - **Status tag**, `:status[Done]{color=green}`: a remark text directive.
   `shared/status.ts` holds the palette (grey, blue, green, yellow, red,
   purple; anything else is grey), the label escaping and the parser of the
